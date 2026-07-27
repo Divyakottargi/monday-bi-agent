@@ -1,10 +1,12 @@
-Monday.com Business Intelligence Agent
+# Monday.com Business Intelligence Agent
 
-Project Overview
+## Project Overview
 
-The Monday.com Business Intelligence Agent is an AI-powered analytics application that connects directly to Monday.com boards and transforms operational data into actionable business insights. It enables founders, managers, and leadership teams to ask natural language questions and receive AI-generated responses based on live project and sales data.
+The **Monday.com Business Intelligence Agent** is an AI-powered analytics application that connects directly to Monday.com boards and transforms operational data into actionable business insights. It enables founders, managers, and leadership teams to ask natural language questions and receive AI-generated responses based on live project and sales data.
 
-Key Features
+---
+
+## Key Features
 
 * Secure integration with the Monday.com GraphQL API
 * Fetches data from Deals and Work Orders boards
@@ -16,21 +18,38 @@ Key Features
 * Handles missing and inconsistent values gracefully
 * Interactive visualizations using Plotly
 
-Tech Stack
+---
 
-Frontend:Streamlit
-Backend: Python
-AI:Google Gemini API
-Database / Data Source: Monday.com GraphQL API
+## Tech Stack
 
-Libraries
+**Frontend**
+
+* Streamlit
+
+**Backend**
+
+* Python
+
+**AI**
+
+* Google Gemini API
+
+**Database / Data Source**
+
+* Monday.com GraphQL API
+
+**Libraries**
 
 * Pandas
 * Plotly
 * Requests
 * python-dotenv
 
-Project Structure
+---
+
+## Project Structure
+
+```text
 project/
 │
 ├── app.py
@@ -40,35 +59,45 @@ project/
 ├── services/
 ├── dashboard/
 └── README.md
+```
 
-Installation
+---
 
-1. Clone the repository
+## Installation
 
-bash
+### 1. Clone the repository
+
+```bash
 git clone <repository-url>
 cd monday-bi-agent
+```
 
-2. Install dependencies
+### 2. Install dependencies
 
-bash
+```bash
 pip install -r requirements.txt
+```
 
-3. Configure environment variables
+### 3. Configure environment variables
 
-Create a .env file:
-env
+Create a `.env` file:
+
+```env
 MONDAY_API_KEY=YOUR_API_KEY
 DEALS_BOARD_ID=YOUR_BOARD_ID
 WORK_BOARD_ID=YOUR_BOARD_ID
 GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+```
 
-4. Run the application
+### 4. Run the application
 
-bash
+```bash
 streamlit run app.py
+```
 
-Application Workflow
+---
+
+## Application Workflow
 
 1. User opens the Streamlit application.
 2. Data is retrieved from Monday.com using the GraphQL API.
@@ -78,8 +107,11 @@ Application Workflow
 6. Google Gemini analyzes the business data.
 7. AI generates actionable insights and leadership summaries.
 
-Architecture
+---
 
+## Architecture
+
+```text
                 User
                   │
                   ▼
@@ -100,8 +132,11 @@ Architecture
           │
           ▼
  Dashboards + Reports + AI Responses
+```
 
-Example Business Questions
+---
+
+## Example Business Questions
 
 * Which deals are most likely to close this month?
 * What are the pending work orders?
@@ -110,7 +145,9 @@ Example Business Questions
 * Generate a leadership summary.
 * Identify potential business bottlenecks.
 
-Future Improvements
+---
+
+## Future Improvements
 
 * SQL-based analytics
 * Authentication and role-based access
@@ -120,8 +157,11 @@ Future Improvements
 * Historical trend analysis
 * Predictive business analytics
 
-Author
-Divyashree Kottargi
+---
+
+## Author
+
+**Divyashree Kottargi**
 
 Computer Science Engineering Student
 Full Stack Development Intern
