@@ -1,82 +1,127 @@
-# Monday.com Business Intelligence Agent
+Monday.com Business Intelligence Agent
 
-## Overview
+Project Overview
 
-This project is an AI-powered Business Intelligence Assistant that connects to Monday.com boards and answers founder-level business questions.
+The Monday.com Business Intelligence Agent is an AI-powered analytics application that connects directly to Monday.com boards and transforms operational data into actionable business insights. It enables founders, managers, and leadership teams to ask natural language questions and receive AI-generated responses based on live project and sales data.
 
-## Features
+Key Features
 
-- Dynamic Monday.com API Integration
-- Reads Deals and Work Orders boards
-- AI-powered conversational interface
-- Business dashboard with KPIs
-- Leadership Summary Generator
-- Handles missing values
-- Data cleaning and normalization
-- Cross-board analysis
+* Secure integration with the Monday.com GraphQL API
+* Fetches data from Deals and Work Orders boards
+* AI-powered conversational assistant using Google Gemini
+* Interactive business dashboard with key performance indicators (KPIs)
+* Leadership summary generation
+* Cross-board business analysis
+* Automatic data cleaning and normalization
+* Handles missing and inconsistent values gracefully
+* Interactive visualizations using Plotly
 
-## Tech Stack
+Tech Stack
 
-- Python
-- Streamlit
-- Monday.com GraphQL API
-- Google Gemini API
-- Pandas
-- Plotly
+Frontend:Streamlit
+Backend: Python
+AI:Google Gemini API
+Database / Data Source: Monday.com GraphQL API
 
-## Setup
+Libraries
+
+* Pandas
+* Plotly
+* Requests
+* python-dotenv
+
+Project Structure
+project/
+│
+├── app.py
+├── requirements.txt
+├── .env
+├── utils/
+├── services/
+├── dashboard/
+└── README.md
+
+Installation
 
 1. Clone the repository
 
+bash
+git clone <repository-url>
+cd monday-bi-agent
+
 2. Install dependencies
 
-```
+bash
 pip install -r requirements.txt
-```
 
-3. Create `.env`
+3. Configure environment variables
 
-```
-MONDAY_API_KEY=xxxx
-DEALS_BOARD_ID=xxxx
-WORK_BOARD_ID=xxxx
-GEMINI_API_KEY=xxxx
-```
+Create a .env file:
+env
+MONDAY_API_KEY=YOUR_API_KEY
+DEALS_BOARD_ID=YOUR_BOARD_ID
+WORK_BOARD_ID=YOUR_BOARD_ID
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 
-4. Run
+4. Run the application
 
-```
+bash
 streamlit run app.py
-```
 
-## Architecture
+Application Workflow
 
-User
+1. User opens the Streamlit application.
+2. Data is retrieved from Monday.com using the GraphQL API.
+3. Data is cleaned and normalized.
+4. KPIs and dashboards are generated.
+5. User asks business questions in natural language.
+6. Google Gemini analyzes the business data.
+7. AI generates actionable insights and leadership summaries.
 
-↓
+Architecture
 
-Streamlit UI
+                User
+                  │
+                  ▼
+          Streamlit Frontend
+                  │
+                  ▼
+        Business Logic (Python)
+          │                 │
+          ▼                 ▼
+ Monday.com GraphQL API   Google Gemini
+          │                 │
+          ▼                 ▼
+ Deals Board        AI Business Insights
+ Work Orders Board
+          │
+          ▼
+ Cleaned Business Data
+          │
+          ▼
+ Dashboards + Reports + AI Responses
 
-↓
+Example Business Questions
 
-Gemini AI
+* Which deals are most likely to close this month?
+* What are the pending work orders?
+* Which project has the highest priority?
+* Show overall business performance.
+* Generate a leadership summary.
+* Identify potential business bottlenecks.
 
-↓
+Future Improvements
 
-Monday API
+* SQL-based analytics
+* Authentication and role-based access
+* Voice-enabled AI assistant
+* PDF and Excel report export
+* Scheduled leadership email reports
+* Historical trend analysis
+* Predictive business analytics
 
-↓
+Author
+Divyashree Kottargi
 
-Deals + Work Orders
-
-↓
-
-Business Insights
-
-## Future Improvements
-
-- SQL Analytics
-- Authentication
-- Voice Assistant
-- Export Reports
-- Scheduled Leadership Emails
+Computer Science Engineering Student
+Full Stack Development Intern
