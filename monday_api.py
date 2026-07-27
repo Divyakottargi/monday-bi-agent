@@ -16,7 +16,7 @@ def fetch_board(board_id):
 
     query = f"""
     {{
-      boards(ids:{board_id}) {{
+      boards(ids: {board_id}) {{
         items_page {{
           items {{
             name
@@ -35,23 +35,34 @@ def fetch_board(board_id):
     response = requests.post(
         "https://api.monday.com/v2",
         json={"query": query},
-        headers=HEADERS,
+        headers=HEADERS
     )
 
     data = response.json()
 
-    items = data["data"]["boards"][0]["items_page"]["items"]
+    # Show Monday API errors clearly
+    if "errors" in data:
+        raise Exception(data["errors"])
+
+    if "data" not in data:
+        raise Exception(f"Unexpected response: {data}")
+
+    boards = data["data"].get("boards", [])
+
+    if not boards:
+        raise Exception("Board not found. Check Board ID.")
+
+    items = boards[0]["items_page"]["items"]
 
     rows = []
 
     for item in items:
 
-        row = {}
-
-        row["Item Name"] = item["name"]
+        row = {
+            "Item Name": item["name"]
+        }
 
         for col in item["column_values"]:
-
             row[col["column"]["title"]] = col["text"]
 
         rows.append(row)
