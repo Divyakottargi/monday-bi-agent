@@ -134,6 +134,44 @@ if st.button("Generate Leadership Update"):
 
     st.markdown(report)
 
+    # ==============================
+# Executive Insights
+# ==============================
+
+st.subheader("🧠 Executive Insights")
+
+if st.button("Generate Executive Insights"):
+
+    with st.spinner("Analyzing business performance..."):
+
+        insights = ask_ai("""
+You are the CEO's Business Intelligence Assistant.
+
+Generate a concise executive summary.
+
+Include:
+
+1. Overall Business Health Score (/10)
+
+2. Strongest Business Area
+
+3. Weakest Business Area
+
+4. Biggest Operational Risk
+
+5. Pipeline Health
+
+6. Data Quality Issues
+
+7. Top 3 Recommendations
+
+Keep the response under 250 words.
+""", deals, workorders)
+
+    st.success("Executive Insights Generated")
+
+    st.markdown(insights)
+
 st.divider()
 
 # ==============================
